@@ -1,4 +1,6 @@
 # Kewin B — Full-Stack Engineering Portfolio & Dynamic CMS
+**Live Portfolio:** https://kewin-b-portfolio.vercel.app  
+**Live Backend Health:** https://kewin-portfolio-api.onrender.com/api/v1/health
 
 Production-ready full-stack engineering portfolio for **Kewin B** (B.E. Electronics & Communication Engineering student at KPR Institute of Engineering and Technology, Class of 2030).
 
