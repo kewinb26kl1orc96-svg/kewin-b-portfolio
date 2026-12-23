@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-kewin_portfolio}
+      POSTGRES_USER: ${POSTGRES_USER:-kewin_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-pg-password}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kewin_user} -d ${POSTGRES_DB:-kewin_portfolio}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-kewin_user}:${POSTGRES_PASSWORD:-change-me-local-pg-password}@postgres:5432/${POSTGRES_DB:-kewin_portfolio}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-replace-with-random-64-char-secret-for-docker-local}
+      ALLOWED_ORIGINS: http://localhost:4780,http://127.0.0.1:4780
+      STORAGE_PROVIDER: ${STORAGE_PROVIDER:-local}
+      ADMIN_INITIAL_USERNAME: ${ADMIN_INITIAL_USERNAME:-}
+      ADMIN_INITIAL_EMAIL: ${ADMIN_INITIAL_EMAIL:-}
+      ADMIN_INITIAL_PASSWORD: ${ADMIN_INITIAL_PASSWORD:-}
+    ports:
+      - "8790:8790"
+    volumes:
+      - backend_uploads:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api/v1
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "4780:80"
+
+volumes:
+  pg_data:
+  backend_uploads:

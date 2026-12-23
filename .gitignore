@@ -1,0 +1,26 @@
+# Python & Backend
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+*.db
+*.sqlite3
+backend/.env
+backend/uploads/projects/*
+backend/uploads/certificates/*
+backend/uploads/resumes/*
+!backend/uploads/images/kewin-profile.jpg
+backend/tests/_tmp_test_artifacts/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# Root env & OS
+.env
+.DS_Store
+Thumbs.db
