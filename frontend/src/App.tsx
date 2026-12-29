@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { SeoManager } from "./components/SeoManager";
 import { MainLayout } from "./layouts/MainLayout";
 import { AboutPage } from "./pages/AboutPage";
 import { AchievementsPage } from "./pages/AchievementsPage";
@@ -16,6 +17,7 @@ import { SkillsPage } from "./pages/SkillsPage";
 export function App() {
   return (
     <BrowserRouter>
+      <SeoManager />
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />

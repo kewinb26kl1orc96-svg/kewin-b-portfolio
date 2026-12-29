@@ -2,6 +2,12 @@
   "name": "kewin-b-portfolio-frontend",
   "private": true,
   "version": "1.0.0",
+  "description": "Full-stack engineering portfolio frontend for Kewin B (B.E. Electronics & Communication Engineering, KPRIET).",
+  "homepage": "https://www.kewinb.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kewinb26kl1orc96-svg/kewin-b-portfolio.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite --port 4780",

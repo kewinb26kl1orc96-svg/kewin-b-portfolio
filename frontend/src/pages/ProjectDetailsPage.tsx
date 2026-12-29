@@ -1,6 +1,8 @@
+import { useEffect } from "react";
 import { ArrowLeft, Cpu, ExternalLink, Github } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { PageTransition } from "../components/PageTransition";
+import { setPageSeo } from "../components/SeoManager";
 import { StatusBadge } from "../components/StatusBadge";
 import { useProjectDetail } from "../hooks/usePortfolio";
 import { resolveAssetUrl } from "../services/api";
@@ -8,6 +10,15 @@ import { resolveAssetUrl } from "../services/api";
 export function ProjectDetailsPage() {
   const { slug } = useParams<{ slug: string }>();
   const { data: project, isLoading, isError } = useProjectDetail(slug);
+
+  useEffect(() => {
+    if (project) {
+      setPageSeo(`/projects/${project.slug}`, {
+        title: `${project.title} — Kewin B`,
+        description: project.description,
+      });
+    }
+  }, [project]);
 
   if (isLoading) {
     return (
