@@ -36,45 +36,7 @@ jobs:
         run: npm run build
       - name: Prepare GitHub Pages SPA route fallbacks and .nojekyll
         working-directory: frontend
-        run: |
-          touch dist/.nojekyll
-          for route in \
-            about \
-            skills \
-            projects \
-            projects/smart-sole-for-diabetic-patients \
-            projects/fire-and-smoke-sensor \
-            projects/water-level-indicator \
-            education \
-            certifications \
-            achievements \
-            contact \
-            admin \
-            admin/login
-          do
-            mkdir -p "dist/$route"
-            cp dist/index.html "dist/$route/index.html"
-          done
-          node -e '
-            const fs = require("fs");
-            const html = `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Kewin B</title>
-    <script>
-      sessionStorage.setItem(
-        "gh_spa_redirect",
-        window.location.pathname + window.location.search + window.location.hash
-      );
-      window.location.replace("/kewin-b-portfolio/");
-    </script>
-  </head>
-  <body></body>
-</html>
-`;
-            fs.writeFileSync("dist/404.html", html);
-          '
+        run: node scripts/prepare-gh-pages.mjs
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
