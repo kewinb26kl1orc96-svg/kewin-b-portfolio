@@ -96,7 +96,7 @@ export function AdminProfilePanel({ profile, onUpdated, onNotify }: Props) {
       {/* Photo Upload Card */}
       <div className="hairline-border flex flex-wrap items-center gap-6 rounded-2xl bg-[#171C26]/85 p-6">
         <img
-          src={resolveAssetUrl(form.profile_image) || "/images/kewin-profile.jpg"}
+          src={resolveAssetUrl(form.profile_image) || resolveAssetUrl("/images/kewin-profile.jpg")}
           alt="Profile preview"
           className="h-24 w-20 rounded-xl border border-white/10 object-cover object-top"
         />

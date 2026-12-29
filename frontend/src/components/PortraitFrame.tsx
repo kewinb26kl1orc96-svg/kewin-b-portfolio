@@ -8,7 +8,7 @@ interface PortraitFrameProps {
 }
 
 export function PortraitFrame({ imageUrl, alt, compact = false }: PortraitFrameProps) {
-  const src = resolveAssetUrl(imageUrl) || "/images/kewin-profile.jpg";
+  const src = resolveAssetUrl(imageUrl) || resolveAssetUrl("/images/kewin-profile.jpg");
 
   return (
     <motion.div

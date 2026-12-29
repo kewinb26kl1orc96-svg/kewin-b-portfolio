@@ -15,10 +15,17 @@ import type {
 
 const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") || "/api/v1";
 const BACKEND_ORIGIN = RAW_API_BASE.startsWith("http") ? new URL(RAW_API_BASE).origin : "";
+const BASE_PATH = import.meta.env.BASE_URL || "/";
 const TOKEN_KEY = "kewin_portfolio_admin_token";
 
 export function getApiBaseUrl(): string {
   return RAW_API_BASE;
+}
+
+export function withBasePath(path: string): string {
+  const normalizedBase = BASE_PATH.endsWith("/") ? BASE_PATH : `${BASE_PATH}/`;
+  const cleanPath = path.startsWith("/") ? path.slice(1) : path;
+  return `${normalizedBase}${cleanPath}`;
 }
 
 export function resolveAssetUrl(url: string | null | undefined): string {
@@ -26,6 +33,9 @@ export function resolveAssetUrl(url: string | null | undefined): string {
   if (url.startsWith("http://") || url.startsWith("https://")) return url;
   if (url.startsWith("/media/") || url.startsWith("/api/")) {
     return `${BACKEND_ORIGIN}${url}`;
+  }
+  if (url.startsWith("/")) {
+    return withBasePath(url);
   }
   return url;
 }

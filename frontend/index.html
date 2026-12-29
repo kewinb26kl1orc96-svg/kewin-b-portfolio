@@ -64,6 +64,15 @@
   </head>
   <body class="bg-[#090B10] text-[#ECEEF3] antialiased selection:bg-[#D98245]/30 selection:text-[#ECEEF3]">
     <div id="root"></div>
+    <script>
+      (function () {
+        var redirect = sessionStorage.getItem("gh_spa_redirect");
+        if (redirect) {
+          sessionStorage.removeItem("gh_spa_redirect");
+          window.history.replaceState(null, "", redirect);
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

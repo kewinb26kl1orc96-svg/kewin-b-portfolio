@@ -1,0 +1,93 @@
+name: Deploy Frontend to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Build React + Vite bundle for GitHub Pages
+        working-directory: frontend
+        env:
+          VITE_BASE_PATH: /kewin-b-portfolio/
+          VITE_API_BASE_URL: https://kewin-portfolio-api.onrender.com/api/v1
+          VITE_SITE_URL: https://kewinb26kl1orc96-svg.github.io/kewin-b-portfolio
+        run: npm run build
+      - name: Prepare GitHub Pages SPA route fallbacks and .nojekyll
+        working-directory: frontend
+        run: |
+          touch dist/.nojekyll
+          for route in \
+            about \
+            skills \
+            projects \
+            projects/smart-sole-for-diabetic-patients \
+            projects/fire-and-smoke-sensor \
+            projects/water-level-indicator \
+            education \
+            certifications \
+            achievements \
+            contact \
+            admin \
+            admin/login
+          do
+            mkdir -p "dist/$route"
+            cp dist/index.html "dist/$route/index.html"
+          done
+          node -e '
+            const fs = require("fs");
+            const html = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kewin B</title>
+    <script>
+      sessionStorage.setItem(
+        "gh_spa_redirect",
+        window.location.pathname + window.location.search + window.location.hash
+      );
+      window.location.replace("/kewin-b-portfolio/");
+    </script>
+  </head>
+  <body></body>
+</html>
+`;
+            fs.writeFileSync("dist/404.html", html);
+          '
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

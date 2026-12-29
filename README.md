@@ -1,6 +1,7 @@
 # Kewin B — Full-Stack Engineering Portfolio & Dynamic CMS
 **Primary Website:** https://www.kewinb.com  
-**Vercel Deployment:** https://kewin-b-portfolio.vercel.app *(preserved fallback during DNS cutover)*  
+**GitHub Pages:** https://kewinb26kl1orc96-svg.github.io/kewin-b-portfolio/  
+**Vercel Deployment:** https://kewin-b-portfolio.vercel.app *(preserved fallback)*  
 **Backend API Health:** https://kewin-portfolio-api.onrender.com/api/v1/health
 
 Full-stack engineering portfolio and dynamic CMS for **Kewin B** (B.E. Electronics & Communication Engineering student at KPR Institute of Engineering and Technology, Class of 2030).
@@ -57,8 +58,8 @@ docker compose up --build
 3. **Media Storage (Cloudinary Free — `$0/mo`)**: Stores uploaded profile images, project assets, certificates, and custom PDFs (`25` monthly credits).
 4. **Backend API (Render Free Web Service — `$0/mo`)**:
    - Deployed via `render.yaml` (`plan: free`, `autoDeploy: true`, health check `/api/v1/health`).
-   - Set `ALLOWED_ORIGINS` to include **both** the custom domain and Vercel URL so both stay operational:
-     `https://www.kewinb.com,https://kewinb.com,https://kewin-b-portfolio.vercel.app`
+   - Set `ALLOWED_ORIGINS` to include **all** active frontend origins so Vercel, GitHub Pages, and custom domain stay operational:
+     `https://www.kewinb.com,https://kewinb.com,https://kewin-b-portfolio.vercel.app,https://kewinb26kl1orc96-svg.github.io`
 5. **Frontend & Custom Domain (Vercel Hobby — `$0/mo`)**:
    - Root Directory `frontend`, `VITE_API_BASE_URL=https://kewin-portfolio-api.onrender.com/api/v1`, `VITE_SITE_URL=https://www.kewinb.com`.
    - `frontend/vercel.json` redirects apex `kewinb.com` (`308` permanent) to `https://www.kewinb.com` while preserving `https://kewin-b-portfolio.vercel.app`.
