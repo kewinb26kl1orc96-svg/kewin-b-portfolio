@@ -78,7 +78,7 @@ def generate_resume_pdf_bytes(
         Paragraph(profile.full_name, name_style),
         Paragraph(profile.headline, subtitle_style),
         Paragraph(
-            f"Portfolio: https://www.kewinb.com  |  Email: {profile.email}  |  LinkedIn: {profile.linkedin_url}  |  GitHub: {profile.github_url}",
+            f"Portfolio: https://kewinb26kl1orc96-svg.github.io/kewin-b-portfolio/  |  Email: {profile.email}  |  LinkedIn: {profile.linkedin_url}  |  GitHub: {profile.github_url}",
             contact_style,
         ),
         HRFlowable(width="100%", thickness=0.8, color=colors.HexColor("#CBD5E1"), spaceAfter=6),

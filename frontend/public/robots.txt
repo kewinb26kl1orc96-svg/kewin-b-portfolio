@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/login
 
-Sitemap: https://www.kewinb.com/sitemap.xml
+Sitemap: https://kewinb26kl1orc96-svg.github.io/kewin-b-portfolio/sitemap.xml

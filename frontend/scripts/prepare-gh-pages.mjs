@@ -49,14 +49,4 @@ const redirect404 = `<!doctype html>
 `;
 fs.writeFileSync(path.join(distDir, "404.html"), redirect404);
 
-// Point GitHub Pages copy of robots.txt and sitemap.xml to the GitHub Pages URL
-const ghBaseUrl = "https://kewinb26kl1orc96-svg.github.io/kewin-b-portfolio";
-for (const metaFile of ["robots.txt", "sitemap.xml"]) {
-  const filePath = path.join(distDir, metaFile);
-  if (fs.existsSync(filePath)) {
-    const content = fs.readFileSync(filePath, "utf8").replaceAll("https://www.kewinb.com", ghBaseUrl);
-    fs.writeFileSync(filePath, content);
-  }
-}
-
 console.log("Prepared GitHub Pages dist/ routes and 404 fallback.");

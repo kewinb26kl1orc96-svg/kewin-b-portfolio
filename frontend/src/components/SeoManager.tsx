@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 
 const SITE_URL =
   (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") ||
-  "https://www.kewinb.com";
+  "https://kewinb26kl1orc96-svg.github.io/kewin-b-portfolio";
 
 interface RouteMeta {
   title: string;

@@ -4,7 +4,7 @@
 
 Curious about electronics, learning to code, and inspired by great stories. My career goal is to work in embedded systems or a field that connects engineering with creative interests.
 
-- **Portfolio:** [www.kewinb.com](https://www.kewinb.com)
+- **Portfolio:** [kewinb26kl1orc96-svg.github.io/kewin-b-portfolio](https://kewinb26kl1orc96-svg.github.io/kewin-b-portfolio/)
 - **LinkedIn:** [linkedin.com/in/kewin-b-813879457](https://www.linkedin.com/in/kewin-b-813879457)
 - **Email:** [n27wkewin@gmail.com](mailto:n27wkewin@gmail.com)
 

@@ -1,18 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "kewinb.com"
-        }
-      ],
-      "destination": "https://www.kewinb.com/:path*",
-      "permanent": true
-    }
-  ],
   "rewrites": [
     {
       "source": "/((?!api/|media/|images/|assets/|robots\\.txt|sitemap\\.xml).*)",
